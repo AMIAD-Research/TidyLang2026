@@ -1,13 +1,11 @@
 #!/bin/bash
-# Stage 1 of the training recipe (Section IV-B of the paper): fixed 3-second
-# segments, higher learning rate. Edit DATASET_ROOTS / SSL_MODEL for your setup.
-#
+# Stage 1 
 # Usage: bash configs/train_stage1.sh [gpu_id] [batch_size] [num_epochs]
 set -euo pipefail
 SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )/.." && pwd )"
 
 DATASET_ROOTS="/path/to/TidyVoiceX_Train /path/to/TidyVoiceX_Dev"
-SSL_MODEL="microsoft/wavlm-large"  # or facebook/mms-1b, facebook/wav2vec2-xls-r-300m, ...
+SSL_MODEL="microsoft/wavlm-large"  # or facebook/mms-1b, facebook/wav2vec2-xls-r-300m
 
 GPU_ID=${1:-0}
 BATCH_SIZE=${2:-70}

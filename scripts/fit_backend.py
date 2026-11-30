@@ -1,20 +1,6 @@
 #!/usr/bin/env python3
-"""Fit or enroll a scoring backend (cosine / PLDA / BA-LR) on top of frozen
-MHFA embeddings (Module 3 of the paper, Section III-C/D, Fig. 2).
+"""Fit or enroll a scoring backend
 
-Two distinct steps, matching the paper's protocol:
-
-  1. **Background fit** (``--manifest_file``, flag=1 training data): one
-     class per training language. For PLDA/BA-LR this estimates the shared
-     background parameters (PLDA's ``m, V, Psi`` / BA-LR's Beta prior) *and*
-     enrolls the training languages -- the result is immediately usable for
-     Task 1 identification.
-
-  2. **Few-shot enrollment** (``--enrollment_manifest``, Task 2): projects a
-     handful of utterances per *new, unseen* target language through an
-     already-fit backend (``--init_backend``) without re-estimating the
-     background. Required for PLDA/BA-LR; optional for cosine (which has no
-     shared background to begin with).
 """
 from __future__ import annotations
 

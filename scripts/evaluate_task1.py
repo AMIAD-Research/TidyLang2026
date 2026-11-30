@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Task 1 -- closed-set language identification (Section II-B, Table I/II/III).
+"""Task 1 -- closed-set language identification.
 
 Reports micro and macro accuracy on a manifest split (default: flag=2,
-validation on new speakers), using any fitted backend (cosine / PLDA / BA-LR).
+validation on new speakers), using backend (cosine / PLDA / BA-LR).
 """
 from __future__ import annotations
 
@@ -51,7 +51,6 @@ def main():
     test_matrix = np.stack([embeddings[p] for p in paths])
 
     if args.backend == "cosine" and args.backend_path is None:
-        # Use the classifier's own row vectors -- Eq. 2, exactly what was trained.
         keys_order = [idx_to_language[i] for i in range(len(idx_to_language))]
         scores = model.classifier.cosine_logits(torch.from_numpy(test_matrix).to(device))
         scores = scores.detach().cpu().numpy()

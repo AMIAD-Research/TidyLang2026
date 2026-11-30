@@ -5,10 +5,6 @@ J. Cernocky, "An attention-based backend allowing efficient fine-tuning of
 transformer models for speaker verification", SLT 2022.
 https://github.com/JunyiPeng00/SLT22_MultiHead-Factorized-Attentive-Pooling
 
-This is a clean, backbone-agnostic re-implementation: it consumes a stack of
-per-layer hidden states ``(B, T, D, L)`` -- one slice per Transformer layer of
-the frozen SSL encoder -- instead of a model-specific output object, so it can
-sit on top of any HuggingFace encoder that exposes ``output_hidden_states``.
 """
 from __future__ import annotations
 

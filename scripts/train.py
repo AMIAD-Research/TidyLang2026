@@ -1,15 +1,7 @@
 #!/usr/bin/env python3
 """Train the MHFA classification head (+ AAM loss) on top of a frozen SSL
-encoder (Section IV-B of the paper).
+encoder.
 
-Two-stage recipe:
-  - stage 1: fixed-length (e.g. 3 s) segments, higher learning rate.
-  - stage 2: variable-length (e.g. 1-10 s) segments, fine-tuned from the
-    stage-1 checkpoint with a reduced learning rate, so the model adapts to
-    the variable utterance durations seen at evaluation time.
-
-Only the MHFA head and the AAM classifier are trained; the SSL encoder stays
-frozen throughout (see tidylang/encoder.py).
 """
 from __future__ import annotations
 

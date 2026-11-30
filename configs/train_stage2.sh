@@ -1,9 +1,5 @@
 #!/bin/bash
-# Stage 2 of the training recipe (Section IV-B): variable-length (1-10s)
-# fine-tuning from the stage-1 checkpoint, reduced learning rate. Only run
-# this after configs/train_stage1.sh has produced a best_checkpoint.pt.
-#
-# Usage: bash configs/train_stage2.sh [gpu_id] [batch_size] [num_epochs]
+# Stage 2 
 set -euo pipefail
 SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )/.." && pwd )"
 

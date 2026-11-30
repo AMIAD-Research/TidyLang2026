@@ -1,6 +1,6 @@
-"""Frozen self-supervised speech encoder (Module 1 of the paper).
+"""Frozen self-supervised speech encoder.
 
-The encoder is kept entirely frozen: it only produces the per-layer hidden
+The encoder is kept frozen: it only produces the per-layer hidden
 states that feed the trainable MHFA head. Any HuggingFace model exposing
 ``output_hidden_states`` works (wav2vec2, WavLM, XLS-R, MMS, ...).
 """
@@ -34,17 +34,6 @@ class FrozenSSLEncoder(nn.Module):
 
     def train(self, mode: bool = True):
         """Keep the wrapped HF model in eval mode no matter what.
-
-        ``nn.Module.train()`` is recursive: calling it on the parent
-        :class:`~tidylang.model.LanguageRecognitionModel` (as every training
-        loop does at the start of each epoch) would otherwise flip this
-        "frozen" encoder back into train mode too -- re-enabling dropout and,
-        critically, wav2vec2/WavLM's stochastic LayerDrop, which silently
-        *skips* whole Transformer layers during training and so returns a
-        variable number of hidden-state layers from one forward call to the
-        next (crashing MHFA's fixed per-layer weights, or worse, silently
-        feeding it the wrong layers). The encoder must stay eval()-frozen and
-        deterministic at all times.
         """
         super().train(False)
         self.model.eval()

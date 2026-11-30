@@ -21,3 +21,6 @@ sbatch-logs/
 
 .DS_Store
 .ipynb_checkpoints/
+
+# Not pushed to the remote
+tests/

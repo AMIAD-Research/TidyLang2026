@@ -1,17 +1,9 @@
-"""Binary AutoEncoder (BAE): turns a continuous language embedding into the
+"""Binary AutoEncoder (BAE): turns a continuous embedding into the
 binary "attribute activation vector" required by the BA-LR backend.
 
 Following I. Ben-Amor, J.-F. Bonastre, S. Mdhaffar, "Extraction of
 interpretable and shared speaker-specific speech attributes through binary
-auto-encoder", Interspeech 2024, and Section III-B of the TidyLang paper:
-the encoder maps an embedding ``e`` to a latent code through two fully
-connected layers with a Tanh activation and a binarization function; the
-decoder reconstructs ``e`` from the binary code through two fully connected
-layers; the whole module is trained with an MSE reconstruction loss.
-
-Binarization uses a straight-through estimator (hard ``sign`` in the forward
-pass, identity gradient in the backward pass) so the encoder remains
-trainable end to end despite the non-differentiable threshold.
+auto-encoder", Interspeech 2024
 """
 from __future__ import annotations
 

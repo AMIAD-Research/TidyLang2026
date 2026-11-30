@@ -1,10 +1,7 @@
-"""Cosine-similarity backend (Section III-C-1 / III-D-1 of the paper).
+"""Cosine-similarity backend.
 
-Unlike PLDA/BA-LR, cosine has no shared background parameters to estimate,
-so ``fit`` and ``enroll`` behave identically here (both simply (re)compute
-centroids for the given classes) -- they are both provided for API symmetry
-with :class:`tidylang.backends.plda.PLDABackend` and
-:class:`tidylang.backends.balr.BALRBackend`.
+``fit`` and ``enroll`` behave identically here (both simply (re)compute
+centroids for the given classes) 
 """
 from __future__ import annotations
 

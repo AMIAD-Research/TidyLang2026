@@ -1,8 +1,6 @@
 #!/usr/bin/env python3
-"""Extract and cache utterance embeddings for a manifest or a plain file list.
+"""Extract utterance embeddings for a manifest or a file list.
 
-Used as a shared preprocessing step before fitting a backend or scoring
-Task 1 / Task 2, so repeated runs do not re-run the SSL encoder.
 """
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Two-covariance Gaussian PLDA backend (Section III-C-2 / III-D-2, Eq. 3-4-7).
+"""Two-covariance Gaussian PLDA backend.
 
 Generative model (Eq. 3): ``x = m + A*e``, ``e ~ N(v, I)``, ``v ~ N(0, Psi)``,
 with ``Psi`` diagonal in the basis that simultaneously diagonalizes the
@@ -6,16 +6,12 @@ within- and between-class covariance of the (PCA-reduced, centered,
 length-normalized) training embeddings -- the classic "two-covariance" /
 simplified PLDA of Ioffe (2006).
 
-Usage mirrors the paper's two-step protocol (Fig. 2):
 
-1. :meth:`fit` on the training manifest (e.g. the 35 or 130 languages):
-   estimates the shared background parameters ``(m, V, Psi)`` by a
-   generalized eigendecomposition of the between/within class scatter, and
-   immediately enrolls the given classes (ready for Task 1 scoring).
-2. :meth:`enroll` on a handful of utterances per *new* target language
-   (Task 2, few-shot): projects them through the *frozen* background model
-   and only accumulates their sufficient statistics -- the background model
-   itself is never re-estimated from few-shot data.
+1. `fit` on the training manifest :
+   estimates the parameters ``(m, V, Psi)`` by a
+   generalized eigendecomposition of the between/within class scatter, and enrolls the given classes.
+2. `enroll` on a handful of utterances per *new* target language
+
 """
 from __future__ import annotations
 
@@ -50,7 +46,7 @@ class PLDABackend:
         Xp = Xp / np.clip(norm, self.eps, None)
         return Xp @ self.V
 
-    # -- background model estimation --
+
 
     def fit(self, group_embeddings: dict[str, np.ndarray]):
         """Estimates ``(m, V, Psi)`` from ``group_embeddings`` (one group per
@@ -64,8 +60,8 @@ class PLDABackend:
 
         self.pca_mean = X.mean(axis=0)
         Xc = X - self.pca_mean
-        # Thin SVD instead of an explicit covariance eigendecomposition: cheaper
-        # and numerically better-conditioned for tall, skinny embedding matrices.
+
+ 
         _, _, Vt = np.linalg.svd(Xc, full_matrices=False)
         self.pca_components = Vt[:pca_dim]
 
@@ -89,8 +85,7 @@ class PLDABackend:
         within /= n_total
         between /= n_total
 
-        # Generalized eigenproblem between*w = lambda*within*w: W simultaneously
-        # diagonalizes both scatter matrices (Ioffe 2006 "two-covariance" shortcut).
+
         within_reg = within + self.eps * np.eye(pca_dim)
         _, W = eigh(between, within_reg)
 
@@ -101,8 +96,7 @@ class PLDABackend:
         num_classes = len(keys)
         n_avg = n_total / num_classes
         if n_avg > 1 + 1e-6:
-            # Bias correction for the fact that each class mean is itself a
-            # noisy estimate from ~n_avg samples: Var(class mean) = Psi + 1/n_avg.
+
             psi = n_avg / (n_avg - 1) * eigen_ratio - 1.0 / (n_avg - 1)
         else:
             psi = eigen_ratio
@@ -124,7 +118,7 @@ class PLDABackend:
         self.keys = sorted(self.stats.keys())
         return self
 
-    # -- scoring (Eq. 4 for a class, Eq. 7 for the "any other language" background) --
+    # -- scoring 
 
     def _class_loglik(self, count: int, first_moment: np.ndarray, second_moment: np.ndarray,
                        test_latent: np.ndarray) -> float:

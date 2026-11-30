@@ -1,10 +1,7 @@
 #!/usr/bin/env python3
-"""Pretrain the Binary AutoEncoder (BAE) used by the BA-LR backend
-(Section III-B of the paper) on embeddings from a trained MHFA model.
+"""Train the Binary AutoEncoder (BAE) used by the BA-LR backend
+on embeddings from a trained MHFA model.
 
-Unsupervised: only needs a manifest/file list and the already-trained
-LanguageRecognitionModel checkpoint, no labels are used beyond grouping by
-utterance for embedding extraction.
 """
 from __future__ import annotations
 

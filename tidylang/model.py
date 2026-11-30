@@ -1,5 +1,5 @@
 """End-to-end language recognition model: frozen SSL encoder + MHFA head +
-AAM classifier (Modules 1-2-3/cosine of the paper).
+AAM classifier
 """
 from __future__ import annotations
 

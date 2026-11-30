@@ -1,10 +1,7 @@
 #!/usr/bin/env python3
-"""Task 2 -- few-shot, open-set language verification (Section II-B, Table II/IV).
+"""Task 2 -- few-shot language verification.
 
-Scores a trial list (``label enrollment_id test_utterance``) against a
-fitted backend (cosine / PLDA / BA-LR, from fit_backend.py with
---enrollment_manifest), and reports EER and minDCF (p_target=0.01, as used
-on the official leaderboard).
+Scores a trial list (``label enrollment_id test_utterance``) and reports EER and minDCF (p_target=0.01).
 """
 from __future__ import annotations
 

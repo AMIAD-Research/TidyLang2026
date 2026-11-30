@@ -1,16 +1,12 @@
-"""BA-LR (Binary Attribute Likelihood Ratio) backend (Section III-C-3 /
-III-D-2, Eq. 5 and 8).
-
-Each utterance embedding is first binarized by a pretrained
-:class:`tidylang.bae.BinaryAutoEncoder` into a D-dimensional "attribute
-activation vector". Each attribute is modeled independently with a
+"""BA-LR (Binary Attribute Likelihood Ratio) backend.
+Each attribute is modeled independently with a
 Beta-Bernoulli model: a language-independent Beta(alpha_d, beta_d) prior
 over the activation probability of attribute d, estimated by the
 Minka (2000) fixed-point algorithm for Dirichlet/Dirichlet-multinomial MLE
-(here with 2 "categories" -- active/inactive -- i.e. the Beta special case).
+(here with 2 "categories" -- active/inactive -- i.e. the Beta case).
 
 Scoring uses ``lgamma``-based Beta-function ratios throughout for numerical
-stability (never evaluates the raw Beta function).
+stability.
 """
 from __future__ import annotations
 
@@ -109,7 +105,7 @@ class BALRBackend:
         self.keys = sorted(self.counts.keys())
         return self
 
-    # -- scoring (Eq. 5 for a class, Eq. 8 for the "any other language" background) --
+    # 
 
     def _class_loglik(self, active: np.ndarray, inactive: np.ndarray, test_binary: np.ndarray) -> float:
         post_alpha = self.alpha + active + test_binary
@@ -122,20 +118,19 @@ class BALRBackend:
         return float(np.sum(log_post - log_prior))
 
     def background_loglik(self, test_embedding: np.ndarray) -> float:
-        """``log p(xt | any other language)``, Eq. 8 -- Eq. 5 with no
-        enrollment (active=inactive=0)."""
+        """``log p(xt | any other language)``"""
         z = self._binarize(test_embedding[None, :])[0]
         zeros = np.zeros_like(self.alpha)
         return self._class_loglik(zeros, zeros, z)
 
     def log_likelihoods(self, test_embedding: np.ndarray) -> dict[str, float]:
-        """``log p(xt|Li)`` for every enrolled class (Task 1, Eq. 1/5)."""
+        """``log p(xt|Li)`` for every enrolled class."""
         z = self._binarize(test_embedding[None, :])[0]
         return {key: self._class_loglik(active, inactive, z)
                 for key, (active, inactive, _) in self.counts.items()}
 
     def verification_score(self, test_embedding: np.ndarray) -> dict[str, float]:
-        """Log-likelihood ratio (Task 2, Eq. 6): ``log p(xt|LT) - log p(xt|L_bar_T)``."""
+        """Log-likelihood ratio: ``log p(xt|LT) - log p(xt|L_bar_T)``."""
         z = self._binarize(test_embedding[None, :])[0]
         zeros = np.zeros_like(self.alpha)
         background = self._class_loglik(zeros, zeros, z)

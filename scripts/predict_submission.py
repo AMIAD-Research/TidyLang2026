@@ -1,18 +1,6 @@
 #!/usr/bin/env python3
-"""Produce a Codabench-ready submission for the TidyLang 2026 challenge.
+"""Produce a ready submission.
 
-Given the official (unlabeled) evaluation files -- ``tl26_lid.txt``,
-``tl26_enroll.tsv`` and ``tl26_pairs.txt`` -- this writes ``tl26_lid.txt``
-(predicted language per line) and ``tl26_pairs.txt`` (predicted score per
-line), in the same order as the inputs, and optionally zips them together.
-
-Task 1 (identification) uses the trained classifier's cosine backend by
-default, or a backend pre-fit with ``fit_backend.py`` (e.g. PLDA on the
-training manifest). Task 2 (verification) enrolls the unseen evaluation
-languages from ``tl26_enroll.tsv`` into a backend: for cosine, a fresh one
-(no shared background needed); for PLDA/BA-LR, an existing background
-backend pre-fit on the training manifest (``--task2_background_backend``,
-see ``fit_backend.py --manifest_file``).
 """
 from __future__ import annotations
 
