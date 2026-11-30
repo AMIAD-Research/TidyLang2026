@@ -1,0 +1,23 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+
+# Local data, checkpoints, caches -- never commit audio, manifests or model
+# weights (the TidyLang data is distributed by the challenge organizers, see
+# data/README.md).
+data/*
+!data/README.md
+checkpoints/
+embeddings_cache/
+*.pt
+*.npy
+
+# Logs & results
+*.log
+outputs/
+sbatch-logs/
+
+.DS_Store
+.ipynb_checkpoints/
