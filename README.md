@@ -9,6 +9,8 @@ described in:
 > language recognition under the TidyLang challenge"**, IEEE Spoken Language
 > Technology Workshop (SLT), Palermo, Italy, 2026.
 
+The paper is available on HAL : https://hal.science/hal-05760636v1
+
 <p align="center">
   <img src="2248967.png" width="40" alt="2nd place">
   &nbsp;<strong>Our system ranked 2nd.</strong>
