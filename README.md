@@ -124,7 +124,7 @@ python scripts/fit_backend.py --backend balr \
   --output checkpoints/balr_background.pkl
 ```
 
-### 3. Evaluate Task 2 (few-shot verification)
+### 3. Evaluate Task 2 (few-shot language recognition)
 
 Enroll the (unseen) dev languages into the background backend, then score
 the trial list and report EER / minDCF:
