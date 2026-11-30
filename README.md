@@ -26,7 +26,7 @@ The challenge tasks :
 
 ## Architecture
 
-![TidyLang 2026 system architecture](pipeline_architecture.png)
+![TidyLang 2026 system architecture](architecture.png)
 
 *A frozen SSL encoder (1) feeds an MHFA head that pools its
 frame-level embeddings into one utterance embedding, trained with an AAM objective.
@@ -164,20 +164,6 @@ This writes `tl26_lid.txt` and `tl26_pairs.txt` (one prediction per line, in
 the input order) and zips them at the archive root, ready to upload.
 
 
-
-## Testing
-
-```bash
-pip install -e .
-python -m unittest discover -s tests -v
-```
-
-The test suite covers metrics (EER/minDCF correctness), all three backends
-(fit/enroll/score consistency, save/load round-trips, few-shot verification
-sanity on synthetic Gaussian/binary data) and the model components (MHFA,
-AAM classifier, Binary AutoEncoder) -- all offline, no audio or network
-access required.
-
 ## Citation
 
 ```bibtex
@@ -193,3 +179,10 @@ access required.
 ## License
 
 MIT -- see [LICENSE](LICENSE).
+
+## Acknowledgment
+
+Part of this code was generated with the assistance of AI coding tools,
+under the author's direction and review.  The recipe, the models architecture and the experimental protocole are the author's own design choices.
+The authors remain fully responsible for the content and correctness of this
+repository.
